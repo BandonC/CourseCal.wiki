@@ -31,6 +31,9 @@ The schema is defined in Zod, and the TypeScript types are inferred from it. The
 - `course`: name, code, instructor, semester bounds
 - `deliverables[]`: title, type, due_date, due_time, weight_percent, notes, confidence, ambiguity_reason, and an optional `recurrence`
 - `ambiguity_reason` is required whenever confidence isn't `high`. The schema enforces this.
+
+![Confidence badges and a flagged deliverable](images/course-review.png)
+
 - A list of explicit dates becomes separate one-off deliverables. `recurrence` is only used when the syllabus states a cadence ("weekly quizzes").
 
 ## Prompts

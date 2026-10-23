@@ -4,6 +4,8 @@ Coursecal turns course syllabi into Google Calendar events and a semester timeli
 
 **Live:** [coursecal.bandonc.com](https://coursecal.bandonc.com). Google OAuth is in Testing mode, so access is invite-only.
 
+![Semester timeline](images/timeline.png)
+
 ## About this wiki
 
 These pages summarize the project for readers. The canonical docs live in the repo, and each page links to them:

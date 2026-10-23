@@ -14,6 +14,8 @@ Each deliverable is scored in grade-weight points. If its `weight_percent` is kn
 
 ## Layer 1: heavy weeks
 
+![Two hell weeks with clustered deadlines](images/hell-week.png)
+
 Deliverables are grouped into consecutive 7-day weeks starting from the semester start. A week whose scores add up to at least `heavyWeekThreshold` is flagged as a heavy week (a "hell week" in the UI).
 
 ## Layer 2: clusters

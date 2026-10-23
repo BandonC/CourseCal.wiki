@@ -32,6 +32,8 @@ The app handles everything else: extraction, auth, persistence, Calendar sync, c
 
 ## Flow 1: parse
 
+![New semester setup](images/new-semester.png)
+
 1. The browser extracts text from the PDF or DOCX, or cleans up a paste.
 2. A server action checks the session, the 200k-character cap, and the per-user rate limit (10 parses per rolling 24 hours, failed attempts included).
 3. The action calls `parseSyllabus` with the semester context. The library uses Claude through structured tool use, validates the response against its Zod schema, and resolves relative dates.
