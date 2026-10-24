@@ -33,4 +33,4 @@ If a wiki page disagrees with the repo, the repo is right.
 
 - **Monorepo** (pnpm workspace) with a pure parsing library, [`packages/syllabus-parser`](https://github.com/BandonC/CourseCal/tree/main/packages/syllabus-parser), and the Next.js app that uses it, [`apps/coursecal`](https://github.com/BandonC/CourseCal/tree/main/apps/coursecal)
 - **Stack:** Next.js 16 (App Router, server actions), TypeScript strict, Tailwind + shadcn/ui, Auth.js v5, Neon Postgres + Drizzle, Anthropic Claude, `googleapis`, Vitest + fast-check, Sentry + PostHog, hosted on Vercel
-- **Parser accuracy** (prompt v1, 10 real syllabi, 69 deliverables): 98.6% recall, 90.7% precision, 100% exact-day accuracy on explicit dates
+- **Parser accuracy** (prompt v2, 10 real syllabi, 69 deliverables): 98.6% recall, 97.1% precision, 100% exact-day accuracy on explicit dates

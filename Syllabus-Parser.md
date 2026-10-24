@@ -61,10 +61,13 @@ The test set is ten real, hand-labeled syllabi from the University of Western On
 
 | System | Recall | Precision | Type | Explicit-date | Weight | Recurrence |
 | --- | --- | --- | --- | --- | --- | --- |
-| **v1** | **98.6%** | **90.7%** | 98.5% | **100%** | 100% | 87.5% |
+| **v2** | **98.6%** | **97.1%** | 100% | **100%** | 100% | 87.5%¹ |
+| v1 | 98.6% | 90.7% | 98.5% | 100% | 100% | 87.5% |
 | regex baseline | 43.5% | 39.0% | — | 15.0% | 4.5% | 0.0% |
 
-Where it fails: 1 missed deliverable and 7 false positives. Most of the false positives are **ungraded items extracted anyway** (weekly practice homework, integrity and orientation quizzes). Recurrence is the least stable part between runs. Both are the targets for a v2 prompt.
+¹ This is the committed run. v2 scored 75% on recurrence in 2 of 3 recordings, because it often loses one recurring series that v1 handled.
+
+v2 changed one rule: an item counts only if it carries a grade weight. That removed v1's ungraded extras (practice homework, integrity and orientation quizzes) in every run. What's left is 1 miss and 2 false positives, all in one syllabus. Recurrence is still the least stable part between runs. Each prompt was recorded several times to measure that variance; see `EVALS.md`.
 
 ```sh
 pnpm --filter @coursecal/syllabus-parser eval:replay    # re-score from the committed cache, no API calls
