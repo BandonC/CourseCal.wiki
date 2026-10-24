@@ -20,7 +20,7 @@ Deliverables are grouped into consecutive 7-day weeks starting from the semester
 
 ## Layer 2: clusters
 
-Deliverables are sorted by date and grouped greedily: a group keeps adding items while they're within `clusterWindowDays` of the group's first item. A group with at least `clusterSizeThreshold` items is a cluster. If a cluster spans more than one course, its severity is multiplied by `crossCourseMultiplier` to account for switching between courses.
+Deliverables are sorted by date and grouped greedily: a group keeps adding items while they're within `clusterWindowDays` of the group's first item. A group with at least `clusterSizeThreshold` items is a cluster. Only items scoring at least `clusterMinScore` (2) count: recurring small items like a 0.64% weekly lab would otherwise form a cluster almost every week. They still count toward the week's load. If a cluster spans more than one course, its severity is multiplied by `crossCourseMultiplier` to account for switching between courses.
 
 The trade-off: this greedy approach is deterministic, and the clusters it produces don't overlap, which keeps the UI simple. But it can miss a dense run of deadlines that crosses a group boundary. A sliding-window maximum would catch those, at the cost of overlapping clusters.
 
@@ -34,5 +34,6 @@ All four live in [`constants.ts`](https://github.com/BandonC/CourseCal/blob/main
 | `clusterWindowDays` | 5 |
 | `clusterSizeThreshold` | 3 |
 | `crossCourseMultiplier` | 1.5 |
+| `clusterMinScore` | 2 |
 
 The unit tests fix the behaviour for a heavy week, a clean week, and a cross-course cluster. Changing a default means updating those tests.

@@ -11,6 +11,7 @@ Calendar calls use only the stored refresh token. `client.ts` builds an OAuth2 c
 - **Chunked concurrent inserts**, 6 at a time (`SYNC_CONCURRENCY`). Google's HTTP batch endpoint isn't used: the Node client doesn't support it, and batched requests still count against quota individually.
 - **Resumable.** Each `google_event_id` is saved right after its insert succeeds, so a retried export skips rows that are already synced.
 - **Event shape.** Titles are `"<course code or name> · <title>"`. Times use the user's timezone, and reminders use the calendar's defaults.
+- **Reminders are set only when an event is created.** Edits never send `reminders`. That keeps any notifications the user changed in Google, and avoids Google's `400 cannotUseDefaultRemindersAndSpecifyOverride`.
 - One exporter, `syncDeliverablesToCalendar`, serves both the whole-semester export and the per-course "Sync N to Calendar" button.
 
 ## Error handling
@@ -24,6 +25,8 @@ Calendar calls use only the stored refresh token. `client.ts` builds an OAuth2 c
 | 403 `insufficientPermissions`, `invalid_grant` | Consent was revoked: clear the stored token and send the user to `/reconnect` |
 | 404 on patch | The event was deleted by hand in Google, so it's recreated |
 | 404 / 410 on delete | Counted as success, which makes deletes safe to retry |
+
+Any other failure is reported to Sentry as a warning named "Calendar call failed", tagged with the operation, HTTP status, and Google's reason code. No event content is sent.
 
 ## Reconnect
 
