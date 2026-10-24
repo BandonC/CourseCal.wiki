@@ -6,6 +6,8 @@ Coursecal turns course syllabi into Google Calendar events and a semester timeli
 
 ![Semester timeline](images/timeline.png)
 
+![Dashboard with each semester's next deadline](images/dashboard.png)
+
 ## About this wiki
 
 These pages summarize the project for readers. The canonical docs live in the repo, and each page links to them:
