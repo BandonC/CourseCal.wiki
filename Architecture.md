@@ -66,8 +66,8 @@ The toast shows the actual Calendar result; nothing is shown optimistically. Ren
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Landing page |
-| `/login` | Google sign-in |
+| `/` | Public home: sign-in, a sample month calendar, and how it works |
+| `/login` | Same screen as `/`, where signed-out sessions land; also shows the post-deletion notice |
 | `/dashboard` | All semesters |
 | `/upload` | New semester: setup, sources, parse queue, review, export |
 | `/semester/[id]` | Timeline with conflict flags, `.ics` and printable schedule export |
